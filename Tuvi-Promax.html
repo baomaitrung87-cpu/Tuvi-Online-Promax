@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tử Vi Pro+ Social Edition</title>
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #fff4f9, #e7f3ff);
+  color: #333;
+  text-align: center;
+  padding: 30px;
+  transition: background 1s ease;
+}
+h1 {
+  color: #b300b3;
+  text-shadow: 1px 1px 3px #ccc;
+}
+input, select {
+  padding: 10px;
+  margin: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  background: linear-gradient(135deg, #ff69b4, #ba55d3);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover { background: linear-gradient(135deg, #ba55d3, #ff69b4); }
+.result {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin-top: 20px;
+  display: none;
+  text-align: left;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 1s ease forwards;
+}
+.share-container {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.share-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+}
+.fb-btn { background: #4267B2; }
+.fb-btn:hover { background: #365899; }
+.zalo-btn { background: #0068FF; }
+.zalo-btn:hover { background: #0050C0; }
+.native-btn { background: #888; }
+.native-btn:hover { background: #555; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<h1>🔮 TỬ VI PRO+ SOCIAL EDITION 🔮</h1>
+<p>Nhập thông tin để xem tử vi chi tiết và chia sẻ kết quả:</p>
+
+<input type="text" id="name" placeholder="Nhập họ tên">
+<input type="number" id="birthYear" placeholder="Năm sinh (ví dụ: 1998)">
+<select id="targetYear">
+  <option value="">Chọn năm muốn xem tử vi</option>
+  <script>
+    const yearNow = new Date().getFullYear();
+    for (let y = yearNow - 10; y <= yearNow + 10; y++) {
+      document.write(`<option value="${y}">${y}</option>`);
+    }
+  </script>
+</select>
+<br>
+<button onclick="xemTuVi()">✨ XEM TỬ VI NGAY ✨</button>
+
+<div id="result" class="result"></div>
+
+<audio id="bgm" loop autoplay>
+  <source src="https://cdn.pixabay.com/audio/2023/04/04/audio_0e28b09ef8.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const stems = ["Giáp","Ất","Bính","Đinh","Mậu","Kỷ","Canh","Tân","Nhâm","Quý"];
+const branches = ["Tý","Sửu","Dần","Mão","Thìn","Tỵ","Ngọ","Mùi","Thân","Dậu","Tuất","Hợi"];
+
+function xemTuVi() {
+  const name = document.getElementById("name").value.trim();
+  const birthYear = parseInt(document.getElementById("birthYear").value);
+  const targetYear = parseInt(document.getElementById("targetYear").value);
+  const result = document.getElementById("result");
+
+  if (!name || isNaN(birthYear) || isNaN(targetYear)) {
+    alert("Vui lòng nhập đầy đủ họ tên, năm sinh và chọn năm muốn xem!");
+    return;
+  }
+
+  const stem = stems[(birthYear - 4) % 10];
+  const branch = branches[(birthYear - 4) % 12];
+  const zodiac = stem + " " + branch;
+
+  const congDanh = {
+    "Giáp": "Công danh rực rỡ, có quý nhân giúp đỡ.",
+    "Ất": "Kiên trì sẽ thành công, tránh nóng vội.",
+    "Bính": "Nhiều cơ hội thăng tiến, cần tự tin nắm bắt.",
+    "Đinh": "Công việc ổn định, nên học thêm kỹ năng mới.",
+    "Mậu": "Khả năng lãnh đạo cao, hợp kinh doanh tự do.",
+    "Kỷ": "Làm việc tỉ mỉ, được cấp trên trọng dụng.",
+    "Canh": "Cần kiên định, tránh thay đổi quá nhanh.",
+    "Tân": "Công danh sáng, có người hỗ trợ.",
+    "Nhâm": "Trí tuệ cao, hợp nghề sáng tạo.",
+    "Quý": "Được tin tưởng, danh tiếng đi lên rõ rệt."
+  };
+
+  const tinhDuyen = {
+    "Tý": "Tình duyên thuận lợi, dễ gặp người tri kỷ.",
+    "Sửu": "Tình cảm cần thấu hiểu, tránh hiểu lầm.",
+    "Dần": "Tình yêu sôi nổi, nhưng dễ thay đổi.",
+    "Mão": "Gia đình hòa thuận, hạnh phúc bền lâu.",
+    "Thìn": "Có thử thách, nhưng tình sâu nghĩa nặng.",
+    "Tỵ": "Nên lắng nghe và cảm thông hơn.",
+    "Ngọ": "Nồng cháy nhưng cần giữ chừng mực.",
+    "Mùi": "Tình cảm nhẹ nhàng, sâu sắc.",
+    "Thân": "Duyên đến bất ngờ, hợp tuổi cao hơn.",
+    "Dậu": "Chân thành sẽ được đền đáp.",
+    "Tuất": "Duyên lành, hôn nhân viên mãn.",
+    "Hợi": "Lãng mạn, hạnh phúc bền lâu."
+  };
+
+  const luck = (targetYear - birthYear) % 3 === 0
+    ? "vận trình may mắn, tài lộc dồi dào, công việc suôn sẻ."
+    : "cần kiên nhẫn, tránh đầu tư mạo hiểm.";
+
+  const content = `
+    <h2>${name} (${birthYear})</h2>
+    <p><b>Mệnh:</b> ${zodiac}</p>
+    <p><b>🔰 Công danh - Sự nghiệp:</b> ${congDanh[stem]}</p>
+    <p><b>💖 Tình duyên:</b> ${tinhDuyen[branch]}</p>
+    <p><b>📅 Tử vi năm ${targetYear}:</b> Năm nay ${name} có ${luck}</p>
+    <div class="share-container">
+      <button class="fb-btn share-btn" onclick="shareFacebook()">📘 Facebook</button>
+      <button class="zalo-btn share-btn" onclick="shareZalo()">💬 Zalo</button>
+      <button class="native-btn share-btn" onclick="shareNative()">📤 Khác</button>
+    </div>
+  `;
+  
+  result.innerHTML = content;
+  result.style.display = "block";
+}
+
+function shareFacebook() {
+  const url = encodeURIComponent(window.location.href);
+  window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+}
+
+function shareZalo() {
+  const text = encodeURIComponent("🔮 Xem tử vi cực chuẩn cùng Tử Vi Pro+! 👉 ");
+  const url = encodeURIComponent(window.location.href);
+  window.open(`https://zalo.me/share/?text=${text}&url=${url}`, '_blank');
+}
+
+function shareNative() {
+  const text = document.getElementById("result").innerText;
+  if (navigator.share) {
+    navigator.share({
+      title: "Tử Vi Pro+ Social Edition",
+      text: text,
+      url: window.location.href
+    });
+  } else {
+    alert("Thiết bị của bạn không hỗ trợ chia sẻ trực tiếp, hãy sao chép kết quả thủ công nhé!");
+  }
+}
+</script>
+</body>
+</html>
